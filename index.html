@@ -252,7 +252,8 @@
                 <h3 class="text-2xl font-semibold mb-4">Igreja Matriz Nossa Senhora do Rosário</h3>
                 <p class="mb-2"><strong>Data:</strong> <span id="ceremonyDate"></span></p>
                 <p class="mb-2"><strong>Horário:</strong> 16:00</p>
-                <!-- Quando tiver o endereço da igreja, adicione aqui a linha "Endereço" e o botão "Ver no Mapa" (igual ao da festa) -->
+                <p class="mb-4"><strong>Endereço:</strong> Praça Lourenço Franco de Oliveira, 157 – Centro, Serra Negra - SP</p>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Igreja+Matriz+Nossa+Senhora+do+Ros%C3%A1rio%2C+Pra%C3%A7a+Louren%C3%A7o+Franco+de+Oliveira%2C+157%2C+Centro%2C+Serra+Negra+-+SP" target="_blank" rel="noopener" class="inline-block bg-[#3f6fb5] text-white px-6 py-2 rounded-full hover:bg-[#1b3a6b] transition duration-300">Ver no Mapa</a>
 
                 <!-- Adicionar à agenda -->
                 <div class="mt-6 pt-5 border-t border-blue-100">
@@ -276,7 +277,7 @@
                 <h3 class="text-2xl font-semibold mb-4">Chácara</h3>
                 <!-- Quando tiver o horário da festa, adicione aqui: <p class="mb-2"><strong>Horário:</strong> 00:00</p> -->
                 <p class="mb-4"><strong>Endereço:</strong> Rua Agostinho Franco de Oliveira, 257 – Jardim Parque das Palmeiras</p>
-                <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Agostinho+Franco+de+Oliveira%2C+257%2C+Jardim+Parque+das+Palmeiras" target="_blank" rel="noopener" class="inline-block bg-[#3f6fb5] text-white px-6 py-2 rounded-full hover:bg-[#1b3a6b] transition duration-300">Ver no Mapa</a>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Agostinho+Franco+de+Oliveira%2C+257%2C+Jardim+Parque+das+Palmeiras%2C+Serra+Negra+-+SP" target="_blank" rel="noopener" class="inline-block bg-[#3f6fb5] text-white px-6 py-2 rounded-full hover:bg-[#1b3a6b] transition duration-300">Ver no Mapa</a>
             </div>
         </div>
     </div>
@@ -297,8 +298,8 @@
 <section id="fotos" class="hidden py-12 md:py-20 fade-in">
     <div class="container mx-auto px-6 max-w-5xl text-center">
         <h2 class="text-3xl md:text-4xl font-bold mb-3">Nossa História</h2>
-        <p class="script text-xl md:text-2xl text-[#1b3a6b] mb-8 max-w-2xl mx-auto">Cada família tem a sua história e a nossa começou muito antes do sim</p>
-        <div id="galeria" class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4"></div>
+        <p class="script text-xl md:text-2xl text-[#1b3a6b] mb-8 max-w-3xl mx-auto">Cada família tem a sua história e a nossa começou muito antes do sim</p>
+        <div id="galeria" class="grid grid-cols-2 md:grid-cols-4 grid-flow-dense gap-3 md:gap-4"></div>
     </div>
 </section>
 
@@ -490,6 +491,13 @@
     // Coloque as fotos na pasta "fotos" do site e escreva os nomes aqui, na ordem em que devem aparecer.
     // A seção só aparece quando houver pelo menos uma foto. Ex.: 'foto1.jpg', 'foto2.jpg'
     const fotosCasal = [
+        'foto1.jpg',
+        'foto2.jpg',
+        'foto3.jpg',
+        'foto4.jpg',
+        'foto5.jpg',
+        'foto6.jpg',
+        'foto7.jpg',
     ];
 
     // ===================== INFORMAÇÕES ÚTEIS =====================
@@ -528,7 +536,7 @@
             action: 'TEMPLATE',
             text: 'Casamento de Márcia & Alessandro',
             dates: `${fmt(inicio)}/${fmt(fim)}`,
-            location: 'Igreja Matriz Nossa Senhora do Rosário',
+            location: 'Igreja Matriz Nossa Senhora do Rosário, Praça Lourenço Franco de Oliveira, 157 - Centro, Serra Negra - SP',
             details: 'Cerimônia de casamento de Márcia & Alessandro.',
             ctz: 'America/Sao_Paulo',
         });
@@ -571,6 +579,16 @@
             img.alt = `Foto do casal ${i + 1}`;
             img.loading = 'lazy';
             img.className = 'w-full h-full object-cover object-[center_30%] group-hover:scale-105 transition-transform duration-500';
+            // Fotos na horizontal ocupam duas colunas
+            const ajustarFormato = () => {
+                if (img.naturalWidth > img.naturalHeight * 1.3) {
+                    botao.classList.remove('aspect-square');
+                    // no celular fica sozinha na linha (2:1); no computador acompanha a altura das vizinhas
+                    botao.classList.add('col-span-2', 'aspect-[2/1]', 'md:aspect-auto', 'relative');
+                    img.classList.add('md:absolute', 'md:inset-0');
+                }
+            };
+            if (img.complete && img.naturalWidth) ajustarFormato(); else img.addEventListener('load', ajustarFormato);
             botao.appendChild(img);
             botao.addEventListener('click', () => abrirFoto(i));
             galeria.appendChild(botao);

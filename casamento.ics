@@ -9,7 +9,8 @@ DTSTAMP:20261209T120000Z
 DTSTART:20270403T190000Z
 DTEND:20270403T203000Z
 SUMMARY:Casamento de Márcia & Alessandro
-LOCATION:Igreja Matriz Nossa Senhora do Rosário
+LOCATION:Igreja Matriz Nossa Senhora do Rosário\, Praça Lourenço Franco 
+ de Oliveira\, 157 - Centro\, Serra Negra - SP
 DESCRIPTION:Cerimônia de casamento de Márcia & Alessandro às 16:00.
 BEGIN:VALARM
 ACTION:DISPLAY
