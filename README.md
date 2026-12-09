@@ -10,6 +10,7 @@ Quase tudo fica no começo do `<script>`, no final do `index.html`:
 | --- | --- |
 | Chave Pix, nome e cidade de quem recebe | `pixConfig` |
 | Lista de presentes | `presentes` |
+| Fotos da seção "Nossa História" (vazio esconde a seção) | `fotosCasal` |
 | Cartão de "valor livre" | `permitirValorLivre` |
 | WhatsApp para confirmar presença (vazio esconde o botão) | `whatsappConfirmacao` |
 | Máximo de acompanhantes (0 = não pergunta) | `maxAcompanhantes` |
@@ -25,7 +26,8 @@ Se o **endereço do site** mudar, atualize as URLs `og:url` e `og:image` no `<he
 
 ## Imagens
 
-- `capa.jpg`: foto da capa.
+- `capa.jpg`: foto da capa, com iluminação ajustada para destacar os noivos.
+- `fotos/`: fotos da seção "Nossa História". Coloque os arquivos nessa pasta e escreva os nomes em `fotosCasal`.
 - `og-image.jpg`: imagem da prévia no WhatsApp e redes sociais (1200×630).
 - `flores-topo.webp` e `flores-base.webp`: hortênsias recortadas da arte do convite.
 - `favicon.svg` e `apple-touch-icon.png`: ícones do site.
