@@ -12,7 +12,7 @@ Quase tudo fica no começo do `<script>`, no final do `index.html`:
 | Lista de presentes | `presentes` |
 | Fotos da seção "Nossa História" (vazio esconde a seção) | `fotosCasal` |
 | Cartão de "valor livre" | `permitirValorLivre` |
-| WhatsApp para confirmar presença (vazio esconde o botão) | `whatsappConfirmacao` |
+| WhatsApp que recebe as confirmações de presença (vazio = envia pelo Formspree) | `whatsappConfirmacao` |
 | Máximo de acompanhantes (0 = não pergunta) | `maxAcompanhantes` |
 | Informações úteis: traje, estacionamento etc. (vazio esconde a seção) | `informacoesUteis` |
 | Música de fundo: nome do arquivo .mp3 (vazio esconde o botão) | `musica` |
